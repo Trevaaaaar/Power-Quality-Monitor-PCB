@@ -1,0 +1,4 @@
+(sym_lib_table
+  (version 7)
+  (lib (name "dsPIC33CK_Curiosity_Nano")(type "KiCad")(uri "${KIPRJMOD}/dsPIC33CK_Curiosity_Nano.kicad_sym")(options "")(descr ""))
+)
