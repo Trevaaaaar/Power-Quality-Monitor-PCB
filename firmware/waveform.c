@@ -21,6 +21,12 @@ static uint16_t currAvgRaw = 0;
 static uint16_t voltCrestFactor = 0;
 static uint16_t currCrestFactor = 0;
 
+// constants to scale ADC measurements into CT clamp and voltage adapter values
+#define V_DIVIDER     16L                    // (150k+10k)/10k
+#define CT_A_PER_V    10L                    // clamp: 10 A -> 1 V
+#define V_GAIN_MILLI  (8109L * V_DIVIDER)    // 129744 = (V x1e4 per count) x1000
+#define I_GAIN_MILLI  (8059L * CT_A_PER_V)   //  80590 = (A x1e4 per count) x1000
+
 void processWaveformSamples(void){
     Read_ADC(&voltBuf[bufferIndex], &currBuf[bufferIndex]);   // Read ADC and store it in corresponding array
     bufferIndex++;                                                                  // Increment buffer array index
@@ -112,7 +118,7 @@ uint16_t getStableRawCurrent(void){
 }
 
 // RMS value
-uint16_t getWaveRMS(uint8_t v_c_channel){
+uint32_t getWaveRMS(uint8_t v_c_channel){
     int16_t *waveArray = voltBufUnbiased; 
     if (v_c_channel){
         waveArray = currBufUnbiased;
@@ -156,12 +162,9 @@ uint16_t getWaveRMS(uint8_t v_c_channel){
         voltCrestFactor = crestFactor;
     }
 
-    // Multiply by calibration gain (or don't)
-    if (!v_c_channel){  // if voltage array is passed, calibrate
-        return ((uint16_t)rmsRaw * 8109L) / 1000L;
-    } else {
-        return (uint16_t) ADC_to_Scaled_Val(rmsRaw, decimalPlaces);
-    }
+    // Multiply by calibration gain 
+    uint32_t gain = v_c_channel ? I_GAIN_MILLI : V_GAIN_MILLI;
+    return ((uint32_t)rmsRaw * gain) / 1000UL;   // max 2048 x 129744 fits in uint32
 }
 
 uint32_t isqrt(uint32_t num) {
@@ -200,7 +203,7 @@ int32_t getRealPower(void){
     int64_t rawAvg = sum / SAMPLES_PER_CYCLE;   // mean(v_raw * i_raw), signed raw-count^2 units
 
     // Scale by voltage gain and current gain (assuming 4 dec places)
-    int64_t scaledPower = (rawAvg * 8109L * 33L) / (1000L * 4096L * 10L);
+    int64_t scaledPower = (rawAvg * V_GAIN_MILLI * I_GAIN_MILLI) / 10000000000LL;  // 1e3 x 1e3 x 1e4
 
     return (int32_t)scaledPower;
 }
