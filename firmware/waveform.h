@@ -19,7 +19,7 @@ uint16_t getStableRawVoltage(void);
 
 uint16_t getStableRawCurrent(void);
 
-uint16_t getWaveRMS(uint8_t v_c_channel);
+uint32_t getWaveRMS(uint8_t v_c_channel);
 
 uint32_t isqrt(uint32_t num);
 
