@@ -24,7 +24,7 @@ static uint16_t currCrestFactor = 0;
 // constants to scale ADC measurements into CT clamp and voltage adapter values
 #define V_DIVIDER     16L                    // (150k+10k)/10k
 #define CT_A_PER_V    10L                    // clamp: 10 A -> 1 V
-#define V_GAIN_MILLI  (8109L * V_DIVIDER)    // 129744 = (V x1e4 per count) x1000
+#define V_GAIN_MILLI  (81909L * V_DIVIDER)    // 129744 = (V x1e4 per count) x1000
 #define I_GAIN_MILLI  (8059L * CT_A_PER_V)   //  80590 = (A x1e4 per count) x1000
 
 void processWaveformSamples(void){
