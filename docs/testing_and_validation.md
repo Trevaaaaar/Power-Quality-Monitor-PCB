@@ -1,0 +1,43 @@
+# Testing and Validation
+
+Testing was performed incrementally to verify the voltage-sensing path, current-sensing path, ADC protection, and final PCB operation.
+
+## Voltage-Sensing Path
+
+The isolated AC-AC adapter initially measured approximately 16 Vpk at 60 Hz. A 150 kΩ/10 kΩ voltage divider reduced this to approximately 1.1 V, which was suitable for the dsPIC ADC input.
+
+A 12 kΩ/10 kΩ divider generated an approximately 1.5 V DC bias. Initial testing showed that the AC waveform could still dip below 0 V, so the bias network was changed to two 10 kΩ resistors. The corrected waveform was centered near 1.5–1.6 V and remained within the 0–3.3 V ADC input range.
+
+An RC filter was added to the voltage path. The filtered waveform closely matched the voltage-divider output while reducing visible aliasing and high-frequency noise. Additional 10 µF and 0.1 µF capacitors improved the stability of the bias reference.
+
+## Op-Amp and ADC Protection
+
+The MCP6022 voltage follower was tested by comparing its input and output waveforms. Both signals had nearly identical amplitude, frequency, and DC bias, confirming correct buffer operation.
+
+A 1 kΩ series resistor and Schottky diodes were added between the op-amp output and the dsPIC ADC input. Oscilloscope measurements showed that the protected ADC signal closely followed the op-amp output and remained within approximately 0.5–2.5 V.
+
+## ADC Channel Selection
+
+The original ADC channel produced noticeable noise because the associated pins were also used by the oscillator circuit. The voltage signal was moved from RB0 to RC3, and the current signal was assigned to RC2. The RC3 waveform exhibited significantly less noise than the RB0 waveform.
+
+## Current-Sensing Path
+
+The 10 A/1 V CT clamp was tested with an approximately 0.49 A AC load. The expected output across a 1 kΩ resistor was approximately 49 mV RMS; the measured result was approximately 50 mV RMS.
+
+The 100 A/50 mA CT clamp was tested with a hairdryer. A 15 Ω burden resistor produced approximately 80 mV, while a 100 Ω burden resistor produced approximately 0.5 V. This scaling agreed with the expected relationship between burden resistance and output voltage.
+
+## Precision Voltage Reference
+
+The MCP1501-30E/SN produced approximately 3.0 V at its output. It was then used as the reference for the ADC bias network instead of relying on the dsPIC board’s 3.3 V supply. The resulting ADC waveform remained centered near 1.5 V.
+
+## Initial PCB Functional Test
+
+The assembled PCB successfully produced UART measurements with voltage and current inputs connected.
+
+- With no signal input, the voltage and current averages were approximately 1.5 V, confirming operation of the bias network.
+- With voltage input connected, the firmware detected an AC waveform.
+- With the hairdryer operating at medium heat, the measured current RMS was approximately 0.16 A.
+- Increasing the hairdryer setting produced a larger current measurement.
+- The CT clamp orientation was reversed so that real power and power factor had the correct positive polarity.
+
+A complete accuracy table comparing UART measurements against multimeter or oscilloscope measurements should be added before claiming final validation.
