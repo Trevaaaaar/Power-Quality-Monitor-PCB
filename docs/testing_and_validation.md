@@ -46,4 +46,4 @@ The assembled PCB successfully produced UART measurements with voltage and curre
 - With the hairdryer operating at medium heat, the measured current RMS was approximately 0.16 A.
 - Increasing the hairdryer setting produced a larger current measurement.
 - The CT clamp orientation was reversed so that real power and power factor had the correct positive polarity.
-![PCB and UART tests](images/testing/9_final_PCB_andUART_input_output_tests.png)
+![PCB and UART tests](images/testing/9_final_PCB_and_UART_input_output_tests.png)
