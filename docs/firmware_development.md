@@ -30,7 +30,6 @@ The firmware was tested alongside the analog front-end prototype so that each so
 
 The firmware follows this general measurement pipeline:
 
-```text
 Analog voltage/current signals
         ↓
 ADC sampling
@@ -44,3 +43,32 @@ RMS voltage/current calculations
 Power calculations
         ↓
 UART output
+
+## Current Firmware Capabilities
+The current firmware can:
+- Sample voltage and current signals using the dsPIC33CK ADC.
+- Store sets of voltage and current samples for processing.
+- Average ADC samples to reduce measurement noise.
+- Convert raw ADC readings into calibrated values.
+- Calculate RMS voltage and current.
+- Calculate real power, apparent power, and power factor.
+- Transmit measurement results through UART.
+- Operate using the final ADC channel assignments.
+
+## Design Decisions
+The firmware was developed together with the analog front end. Changes to the analog hardware required corresponding firmware updates, especially when the ADC input channels changed.
+
+The firmware was also divided into separate modules instead of keeping all functionality in one source file. This made it easier to debug the ADC, UART, waveform-processing, calibration, and power-measurement functions independently.
+
+## Validation
+Firmware measurements were validated using the analog prototype, oscilloscope measurements, multimeter measurements, and different operating conditions of a household hairdryer.
+
+Additional hardware validation results are documented in [testing-and-validation.md](testing-and-validation.md).
+
+## Future Firmware Work
+Potential future improvements include:
+- Improving calibration accuracy.
+- Expanding the measurement test set.
+- Adding waveform measurements like frequency
+- Improving UART formatting and data logging.
+- Further optimizing ADC sampling and waveform processing.
