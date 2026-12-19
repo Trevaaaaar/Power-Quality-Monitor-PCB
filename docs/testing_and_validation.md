@@ -10,6 +10,7 @@ The isolated AC-AC adapter initially measured approximately 16 Vpk at 60 Hz. A 1
 A 12 kΩ/10 kΩ divider generated an approximately 1.5 V DC bias. Initial testing showed that the AC waveform could still dip below 0 V, so the bias network was changed to two 10 kΩ resistors. The corrected waveform was centered near 1.5–1.6 V and remained within the 0–3.3 V ADC input range.
 
 An RC filter was added to the voltage path. The filtered waveform closely matched the voltage-divider output while reducing visible aliasing and high-frequency noise. Additional 10 µF and 0.1 µF capacitors improved the stability of the bias reference.
+![1.5V-biased waveform](images/testing/3_1-5V_biased_waveform.bmp)
 
 ## Op-Amp and ADC Protection
 
