@@ -7,31 +7,50 @@ Testing was performed incrementally to verify the voltage-sensing path, current-
 The isolated AC-AC adapter initially measured approximately 16 Vpk at 60 Hz. A 150 kΩ/10 kΩ voltage divider reduced this to approximately 1.1 V, which was suitable for the dsPIC ADC input.
 
 ![AC adapter voltage divider input and output comparison](images/testing/2_voltage_divider_input_output.png)
+
 *Figure 1 - Oscilloscope capture of AC-AC adapter voltage (green) and voltage divider output*
 
 A 12 kΩ/10 kΩ divider generated an approximately 1.5 V DC bias. Initial testing showed that the AC waveform could still dip below 0 V, so the bias network was changed to two 10 kΩ resistors. The corrected waveform was centered near 1.5–1.6 V and remained within the 0–3.3 V ADC input range.
 
 An RC filter was added to the voltage path. The filtered waveform closely matched the voltage-divider output while reducing visible aliasing and high-frequency noise. Additional 10 µF and 0.1 µF capacitors improved the stability of the bias reference.
+
 ![1.5V-biased waveform](images/testing/3_1-5V_biased_waveform.bmp)
+
+*Figure 2 - Oscilloscope capture of dsPIC 1.5V voltage reference output (yellow) and voltage-path RC-filtered signal output (green) safely between 0-3.3V ADC input range*
 
 ## Op-Amp and ADC Protection
 
 The MCP6022 voltage follower was tested by comparing its input and output waveforms. Both signals had nearly identical amplitude, frequency, and DC bias, confirming correct buffer operation.
+
 ![Voltage follower input and output comparison](images/testing/4_voltage_follower_input_output.bmp)
 
+*Figure 3 -*
+
 A 1 kΩ series resistor and Schottky diodes were added between the op-amp output and the dsPIC ADC input. Oscilloscope measurements showed that the protected ADC signal closely followed the op-amp output and remained within approximately 0.5–2.5 V.
+
 ![Op amp output and ADC input waveforms with ADC protection](images/testing/5_op_amp_output_and_ADC_input_with_diode_protection.bmp)
+
+*Figure 4 -*
 
 ## ADC Channel Selection
 
 The original ADC channel produced noticeable noise because the associated pins were also used by the oscillator circuit. The voltage signal was moved from RB0 to RC3, and the current signal was assigned to RC2. The RC3 waveform exhibited significantly less noise than the RB0 waveform.
+
 ![ADC channel transition from RB0 to RC3](images/testing/6_ADC_channel_reselection.png)
+
+*Figure 5 -*
 
 ## Current-Sensing Path
 
 The 10 A/1 V CT clamp was tested with an approximately 0.49 A AC load. The expected output across a 1 kΩ resistor was approximately 49 mV RMS; the measured result was approximately 50 mV RMS.
+
 ![10A-1V clamp setup](images/testing/7_10A-1V_clamp_setup.jpg)
+
+*Figure 6 -*
+
 ![10A-1V clamp input and output waveforms](images/testing/8_10A-1V_clamp_circuit_input_output.bmp)
+
+*Figure 7 -*
 
 The 100 A/50 mA CT clamp was tested with a hairdryer. A 15 Ω burden resistor produced approximately 80 mV, while a 100 Ω burden resistor produced approximately 0.5 V. This scaling agreed with the expected relationship between burden resistance and output voltage.
 
@@ -48,4 +67,7 @@ The assembled PCB successfully produced UART measurements with voltage and curre
 - With the hairdryer operating at medium heat, the measured current RMS was approximately 0.16 A.
 - Increasing the hairdryer setting produced a larger current measurement.
 - The CT clamp orientation was reversed so that real power and power factor had the correct positive polarity.
+
 ![PCB and UART tests](images/testing/9_final_PCB_and_UART_input_output_tests.png)
+
+*Figure 8 -*
