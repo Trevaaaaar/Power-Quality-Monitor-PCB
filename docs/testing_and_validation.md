@@ -24,7 +24,7 @@ The MCP6022 voltage follower was tested by comparing its input and output wavefo
 
 ![Voltage follower input and output comparison](images/testing/4_voltage_follower_input_output.bmp)
 
-*Figure 3 -*
+*Figure 3 - Oscilloscope capture of op amp input (green) and output (yellow). Both signals are centered at ~1.5V with a voltage swing of ~1V and have the same frequency*
 
 A 1 kΩ series resistor and Schottky diodes were added between the op-amp output and the dsPIC ADC input. Oscilloscope measurements showed that the protected ADC signal closely followed the op-amp output and remained within approximately 0.5–2.5 V.
 
@@ -44,7 +44,7 @@ The original ADC channel produced noticeable noise because the associated pins w
 
 The 10 A/1 V CT clamp was tested with an approximately 0.49 A AC load. The expected output across a 1 kΩ resistor was approximately 49 mV RMS; the measured result was approximately 50 mV RMS.
 
-![10A-1V clamp setup](images/testing/7_10A-1V_clamp_setup.jpg)
+![10A-1V clamp setup](images/testing/7_10A-1V_clamp_setup.jpeg)
 
 *Figure 6 -*
 
