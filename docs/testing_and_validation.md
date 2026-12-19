@@ -30,7 +30,7 @@ A 1 kΩ series resistor and Schottky diodes were added between the op-amp output
 
 ![Op amp output and ADC input waveforms with ADC protection](images/testing/5_op_amp_output_and_ADC_input_with_diode_protection.bmp)
 
-*Figure 4 -*
+*Figure 4 - Oscilloscope capture of op amp output (green) and RB0 input signal (yellow)*
 
 ## ADC Channel Selection
 
@@ -38,7 +38,7 @@ The original ADC channel produced noticeable noise because the associated pins w
 
 ![ADC channel transition from RB0 to RC3](images/testing/6_ADC_channel_reselection.png)
 
-*Figure 5 -*
+*Figure 5 - The RC3 waveform contains noticeably less noise than the RB0 waveform*
 
 ## Current-Sensing Path
 
@@ -46,11 +46,11 @@ The 10 A/1 V CT clamp was tested with an approximately 0.49 A AC load. The expec
 
 ![10A-1V clamp setup](images/testing/7_10A-1V_clamp_setup.jpeg)
 
-*Figure 6 -*
+*Figure 6 - Test breadboard circuit with 19 330-ohm resistors in parallel (~17-ohm equivalently) between the power (red) and ground (blue) rail lines. Yellow wires carry the AC signal from the 10811 jack to the parallel resistors, and the 10A/1V CT clamp encloses the signal wire. Oscilloscope probes measure the original 9VAC input and the CT output voltage across the 1k resistor. Expected output is 9VAC/17-ohm = 0.5mA → 0.05V*
 
 ![10A-1V clamp input and output waveforms](images/testing/8_10A-1V_clamp_circuit_input_output.bmp)
 
-*Figure 7 -*
+*Figure 7 - Oscilloscope capture of CT output voltage (yellow) and original AC adapter voltage (green). RMS value of output voltage is ~50mV which was the expected value*
 
 The 100 A/50 mA CT clamp was tested with a hairdryer. A 15 Ω burden resistor produced approximately 80 mV, while a 100 Ω burden resistor produced approximately 0.5 V. This scaling agreed with the expected relationship between burden resistance and output voltage.
 
