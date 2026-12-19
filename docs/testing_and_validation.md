@@ -15,8 +15,10 @@ An RC filter was added to the voltage path. The filtered waveform closely matche
 ## Op-Amp and ADC Protection
 
 The MCP6022 voltage follower was tested by comparing its input and output waveforms. Both signals had nearly identical amplitude, frequency, and DC bias, confirming correct buffer operation.
+![Voltage follower input and output comparison](images/testing/4_voltage_follower_input_output.bmp)
 
 A 1 kΩ series resistor and Schottky diodes were added between the op-amp output and the dsPIC ADC input. Oscilloscope measurements showed that the protected ADC signal closely followed the op-amp output and remained within approximately 0.5–2.5 V.
+![Op amp output and ADC input waveforms with ADC protection](images/testing/5_op_amp_output_and_ADC_input_with_diode_protection.bmp)
 
 ## ADC Channel Selection
 
