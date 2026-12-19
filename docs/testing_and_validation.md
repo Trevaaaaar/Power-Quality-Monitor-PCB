@@ -16,7 +16,7 @@ An RC filter was added to the voltage path. The filtered waveform closely matche
 
 ![1.5V-biased waveform](images/testing/3_1-5V_biased_waveform.bmp)
 
-*Figure 2 - Oscilloscope capture of dsPIC 1.5V voltage reference output (yellow) and voltage-path RC-filtered signal output (green) safely between 0-3.3V ADC input range*
+<sub>*Figure 2 - Oscilloscope capture of dsPIC 1.5V voltage reference output (yellow) and voltage-path RC-filtered signal output (green) safely between 0-3.3V ADC input range*</sub>
 
 ## Op-Amp and ADC Protection
 
@@ -24,13 +24,13 @@ The MCP6022 voltage follower was tested by comparing its input and output wavefo
 
 ![Voltage follower input and output comparison](images/testing/4_voltage_follower_input_output.bmp)
 
-*Figure 3 - Oscilloscope capture of op amp input (green) and output (yellow). Both signals are centered at ~1.5V with a voltage swing of ~1V and have the same frequency*
+<sub>*Figure 3 - Oscilloscope capture of op amp input (green) and output (yellow). Both signals are centered at ~1.5V with a voltage swing of ~1V and have the same frequency*</sub>
 
 A 1 kΩ series resistor and Schottky diodes were added between the op-amp output and the dsPIC ADC input. Oscilloscope measurements showed that the protected ADC signal closely followed the op-amp output and remained within approximately 0.5–2.5 V.
 
 ![Op amp output and ADC input waveforms with ADC protection](images/testing/5_op_amp_output_and_ADC_input_with_diode_protection.bmp)
 
-*Figure 4 - Oscilloscope capture of op amp output (green) and RB0 input signal (yellow)*
+<sub>*Figure 4 - Oscilloscope capture of op amp output (green) and RB0 input signal (yellow)*</sub>
 
 ## ADC Channel Selection
 
@@ -38,7 +38,7 @@ The original ADC channel produced noticeable noise because the associated pins w
 
 ![ADC channel transition from RB0 to RC3](images/testing/6_ADC_channel_reselection.png)
 
-*Figure 5 - The RC3 waveform contains noticeably less noise than the RB0 waveform*
+<sub>*Figure 5 - The RC3 waveform contains noticeably less noise than the RB0 waveform*</sub>
 
 ## Current-Sensing Path
 
@@ -46,11 +46,11 @@ The 10 A/1 V CT clamp was tested with an approximately 0.49 A AC load. The expec
 
 ![10A-1V clamp setup](images/testing/7_10A-1V_clamp_setup.jpeg)
 
-*Figure 6 - Test breadboard circuit with 19 330-ohm resistors in parallel (~17-ohm equivalently) between the power (red) and ground (blue) rail lines. Yellow wires carry the AC signal from the 10811 jack to the parallel resistors, and the 10A/1V CT clamp encloses the signal wire. Oscilloscope probes measure the original 9VAC input and the CT output voltage across the 1k resistor. Expected output is 9VAC/17-ohm = 0.5mA → 0.05V*
+<sub>*Figure 6 - Test breadboard circuit with 19 330-ohm resistors in parallel (~17-ohm equivalently) between the power (red) and ground (blue) rail lines. Yellow wires carry the AC signal from the 10811 jack to the parallel resistors, and the 10A/1V CT clamp encloses the signal wire. Oscilloscope probes measure the original 9VAC input and the CT output voltage across the 1k resistor. Expected output is 9VAC/17-ohm = 0.5mA → 0.05V*</sub>
 
 ![10A-1V clamp input and output waveforms](images/testing/8_10A-1V_clamp_circuit_input_output.bmp)
 
-*Figure 7 - Oscilloscope capture of CT output voltage (yellow) and original AC adapter voltage (green). RMS value of output voltage is ~50mV which was the expected value*
+<sub>*Figure 7 - Oscilloscope capture of CT output voltage (yellow) and original AC adapter voltage (green). RMS value of output voltage is ~50mV which was the expected value*</sub>
 
 The 100 A/50 mA CT clamp was tested with a hairdryer. A 15 Ω burden resistor produced approximately 80 mV, while a 100 Ω burden resistor produced approximately 0.5 V. This scaling agreed with the expected relationship between burden resistance and output voltage.
 
@@ -70,4 +70,4 @@ The assembled PCB successfully produced UART measurements with voltage and curre
 
 ![PCB and UART tests](images/testing/9_final_PCB_and_UART_input_output_tests.png)
 
-*Figure 8 - UART outputs for various voltage and current inputs to PCB*
+<sub>*Figure 8 - UART outputs for various voltage and current inputs to PCB*</sub>
