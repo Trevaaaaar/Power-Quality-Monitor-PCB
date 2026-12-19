@@ -23,10 +23,13 @@ A 1 kΩ series resistor and Schottky diodes were added between the op-amp output
 ## ADC Channel Selection
 
 The original ADC channel produced noticeable noise because the associated pins were also used by the oscillator circuit. The voltage signal was moved from RB0 to RC3, and the current signal was assigned to RC2. The RC3 waveform exhibited significantly less noise than the RB0 waveform.
+![ADC channel transition from RB0 to RC3](images/testing/6_ADC_channel_reselection.png)
 
 ## Current-Sensing Path
 
 The 10 A/1 V CT clamp was tested with an approximately 0.49 A AC load. The expected output across a 1 kΩ resistor was approximately 49 mV RMS; the measured result was approximately 50 mV RMS.
+![10A-1V clamp setup](images/testing/7_10A-1V_clamp_setup.jpg)
+![10A-1V clamp input and output waveforms](images/testing/8_10A-1V_clamp_circuit_input_output.bmp)
 
 The 100 A/50 mA CT clamp was tested with a hairdryer. A 15 Ω burden resistor produced approximately 80 mV, while a 100 Ω burden resistor produced approximately 0.5 V. This scaling agreed with the expected relationship between burden resistance and output voltage.
 
@@ -43,5 +46,4 @@ The assembled PCB successfully produced UART measurements with voltage and curre
 - With the hairdryer operating at medium heat, the measured current RMS was approximately 0.16 A.
 - Increasing the hairdryer setting produced a larger current measurement.
 - The CT clamp orientation was reversed so that real power and power factor had the correct positive polarity.
-
-A complete accuracy table comparing UART measurements against multimeter or oscilloscope measurements should be added before claiming final validation.
+![PCB and UART tests](images/testing/9_final_PCB_andUART_input_output_tests.png)
