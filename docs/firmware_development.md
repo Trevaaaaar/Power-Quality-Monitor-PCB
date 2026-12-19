@@ -30,6 +30,7 @@ The firmware was tested alongside the analog front-end prototype so that each so
 
 The firmware follows this general measurement pipeline:
 
+```text
 Analog voltage/current signals
         ↓
 ADC sampling
@@ -43,6 +44,7 @@ RMS voltage/current calculations
 Power calculations
         ↓
 UART output
+```
 
 ## Current Firmware Capabilities
 The current firmware can:
