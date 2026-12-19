@@ -70,4 +70,4 @@ The assembled PCB successfully produced UART measurements with voltage and curre
 
 ![PCB and UART tests](images/testing/9_final_PCB_and_UART_input_output_tests.png)
 
-*Figure 8 -*
+*Figure 8 - UART outputs for various voltage and current inputs to PCB*
