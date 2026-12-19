@@ -7,6 +7,7 @@ Testing was performed incrementally to verify the voltage-sensing path, current-
 The isolated AC-AC adapter initially measured approximately 16 Vpk at 60 Hz. A 150 kΩ/10 kΩ voltage divider reduced this to approximately 1.1 V, which was suitable for the dsPIC ADC input.
 
 ![AC adapter voltage divider input and output comparison](images/testing/2_voltage_divider_input_output.png)
+
 <sub>*Figure 1 - Oscilloscope capture of AC-AC adapter voltage (green) and voltage divider output*</sub>
 
 A 12 kΩ/10 kΩ divider generated an approximately 1.5 V DC bias. Initial testing showed that the AC waveform could still dip below 0 V, so the bias network was changed to two 10 kΩ resistors. The corrected waveform was centered near 1.5–1.6 V and remained within the 0–3.3 V ADC input range.
