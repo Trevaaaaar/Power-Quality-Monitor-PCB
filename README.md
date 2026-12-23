@@ -67,6 +67,7 @@ UART output
 ```
 
 ## Main Hardware
+
 | Function | Component |
 |---|---|
 | Microcontroller | dsPIC33CK64MC105 Curiosity Nano |
@@ -78,6 +79,7 @@ UART output
 | PCB design software | KiCad |
 
 ## Analog Front End
+
 ### Voltage-Sensing Path
 The isolated AC-AC adapter reduces the mains voltage to a low-voltage AC waveform. A resistor divider scales the adapter output by approximately 1/16. The signal is then biased around 1.5 V, filtered, buffered, and protected before entering the dsPIC ADC.
 
@@ -88,6 +90,7 @@ The SCT-013-010 current transformer measures current flowing through one conduct
 The analog signals are biased around 1.5 V so that their AC waveforms remain within the ADC's 0–3.3 V input range. Each ADC input also includes a series resistor and Schottky clamp diodes to limit excessive input current and voltage.
 
 ## Firmware
+
 The firmware is located in [](firmware/).
 
 The firmware includes separate modules for:
@@ -102,6 +105,7 @@ The firmware includes separate modules for:
 The ADC conversions use a common software trigger for AN0 and AN1. Timer1 schedules sampling at 15,360 samples per second.
 
 ## Testing and Validation
+
 Testing and validation results are documented in [testing_and_validation.md](docs/testing_and_validation.md).
 
 The project was tested incrementally using a breadboard prototype, oscilloscope, multimeter, isolated AC-AC adapter, CT clamp, and completed PCB.
@@ -118,6 +122,7 @@ Testing included:
 - Final PCB waveform and UART testing
 
 ## Hardware and Design Files
+
 - [KiCad schematic](hardware/PQM%20PCB%20KiCad.kicad_sch)
 - [KiCad PCB layout](hardware/PQM%20PCB%20KiCad.kicad_pcb)
 - [Fabrication files](hardware/outputs/fab/)
@@ -126,6 +131,7 @@ Testing included:
 - [Component datasheets](docs/datasheets/)
 
 ## Repository Structure
+
 hardware/
 ├── KiCad schematic and PCB layout
 ├── custom symbols and footprints
@@ -142,16 +148,19 @@ docs/
 └── testing_and_validation.md
 
 ## Limitations
+
 This project is an educational prototype and is not a certified power-quality analyzer, utility meter, or safety-rated mains instrument.
 
 The current implementation focuses on voltage, current, and basic power measurements. It does not currently provide certified accuracy, advanced harmonic analysis, or full power-quality compliance testing.
 
 ## Safety
+
 The voltage-sensing path uses an isolated AC-AC adapter, and the current-sensing path uses a current transformer. The PCB must not be connected directly to mains voltage.
 
 Mains-related testing should only be performed with appropriate insulation, supervision, and electrical safety procedures.
 
 ## Project Status
+
 The PCB has been fabricated, assembled, and functionally tested. The analog front end, ADC sampling, waveform processing, power calculations, and UART output are operational.
 
 Potential future improvements include:
