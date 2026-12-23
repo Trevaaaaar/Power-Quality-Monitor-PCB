@@ -132,6 +132,7 @@ Testing included:
 
 ## Repository Structure
 
+```text
 hardware/
 ├── KiCad schematic and PCB layout
 ├── custom symbols and footprints
@@ -146,6 +147,7 @@ docs/
 ├── images/
 ├── firmware_development.md
 └── testing_and_validation.md
+```
 
 ## Additional Design Documentation
 
