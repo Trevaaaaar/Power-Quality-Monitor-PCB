@@ -147,6 +147,14 @@ docs/
 ├── firmware_development.md
 └── testing_and_validation.md
 
+## Additional Design Documentation
+
+The GitHub repository contains the finalized hardware, firmware, testing results,
+and essential project documentation.
+
+For additional design notes, research, design iterations, and development
+history, see the project's [Notion documentation database](https://trevorcheng.notion.site/Power-Quality-Monitor-PCB-dsPIC33CK-Summer-2026-Project-366e40c695a18097bd14d3b15c753510?source=copy_link).
+
 ## Limitations
 
 This project is an educational prototype and is not a certified power-quality analyzer, utility meter, or safety-rated mains instrument.
