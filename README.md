@@ -36,7 +36,7 @@ The analog signal-conditioning paths include:
 
 ## Signal Flow
 
-![Signal Flow](<docs/images/PQMPCB Signal Flow Diagram.pdf>)
+![Signal Flow](<docs/images/PQMPCB Signal Flow Diagram.png>)
 
 The voltage and current signals are processed through separate analog front ends and then sampled by the microcontroller.
 
