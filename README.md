@@ -22,7 +22,7 @@ Measurement results are transmitted to a host PC through UART.
 
 ## System Architecture
 
-![System Architecture](<docs/images/PQM PCB System Architecture.drawio.png>)
+![System Architecture](<docs/images/PQM PCB System Architecture.jpg>)
 
 The system uses an isolated AC-AC adapter for voltage sensing and an SCT-013-010 current transformer for current sensing. Both signals are conditioned by the analog front end before being sampled by the dsPIC ADC.
 
